@@ -1,5 +1,6 @@
 package team.task1;
 
+/** Process states used by the three schedulers. SUSPENDED is the swapped-out state. */
 public enum ProcessState {
     NEW,
     READY,
