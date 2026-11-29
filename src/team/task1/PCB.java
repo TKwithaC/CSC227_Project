@@ -1,5 +1,10 @@
 package team.task1;
 
+/**
+ * Process control block. The handout requires the process id, state, CPU burst,
+ * priority, memory, waiting time, and turnaround time. The other fields are
+ * bookkeeping for the 1 ms clock, aging, and starvation.
+ */
 public final class PCB {
     private final int pid;
     private final int burst;
@@ -70,6 +75,7 @@ public final class PCB {
         starved = true;
     }
 
+    /** Apply one aging step. Priority number decreases, and 1 is the best priority. */
     public void ageOneStep() {
         if (priority > 1) {
             priority--;
@@ -93,6 +99,10 @@ public final class PCB {
         return priority;
     }
 
+    public void setPriority(int priority) {
+        this.priority = Math.max(1, Math.min(30, priority));
+    }
+
     public int memory() {
         return memory;
     }
@@ -105,44 +115,88 @@ public final class PCB {
         return remaining;
     }
 
+    public void setRemaining(int remaining) {
+        this.remaining = remaining;
+    }
+
     public ProcessState state() {
         return state;
+    }
+
+    public void setState(ProcessState state) {
+        this.state = state;
     }
 
     public int readyEnteredAt() {
         return readyEnteredAt;
     }
 
+    public void setReadyEnteredAt(int readyEnteredAt) {
+        this.readyEnteredAt = readyEnteredAt;
+    }
+
     public int readyCohort() {
         return readyCohort;
+    }
+
+    public void setReadyCohort(int readyCohort) {
+        this.readyCohort = readyCohort;
     }
 
     public int agedSteps() {
         return agedSteps;
     }
 
+    public void setAgedSteps(int agedSteps) {
+        this.agedSteps = agedSteps;
+    }
+
     public int firstStart() {
         return firstStart;
+    }
+
+    public void setFirstStart(int firstStart) {
+        this.firstStart = firstStart;
     }
 
     public int completion() {
         return completion;
     }
 
+    public void setCompletion(int completion) {
+        this.completion = completion;
+    }
+
     public int sliceStart() {
         return sliceStart;
+    }
+
+    public void setSliceStart(int sliceStart) {
+        this.sliceStart = sliceStart;
     }
 
     public int sliceBurstStart() {
         return sliceBurstStart;
     }
 
+    public void setSliceBurstStart(int sliceBurstStart) {
+        this.sliceBurstStart = sliceBurstStart;
+    }
+
     public int ranThisStay() {
         return ranThisStay;
     }
 
+    public void setRanThisStay(int ranThisStay) {
+        this.ranThisStay = ranThisStay;
+    }
+
     public boolean starved() {
         return starved;
+    }
+
+    public void setStarved(boolean starved) {
+        this.starved = starved;
     }
 
     public int waiting() {
