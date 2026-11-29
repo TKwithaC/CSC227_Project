@@ -46,14 +46,14 @@ public class MediumTermScheduler {
         machine.getSuspendQueue().add(largest);
 
         double afterMem = utilization(machine);
-        // TODO: Add to machine.getInterventions() once we see Intervention.java
-
-        System.out.println("[Time " + machine.getTime() + " ms]");
-        System.out.println("Medium-Term Scheduler Intervention");
-        System.out.printf("Memory utilization: %.0f%%%n", currentMem);
-        System.out.println("Action: Swap out Process " + largest.pid());
-        System.out.println("Process " + largest.pid() + ": Ready -> Suspended");
-        System.out.printf("Memory utilization after intervention: %.0f%%%n%n", afterMem);
+        machine.getInterventions().add(new Intervention(
+        machine.getTime(),
+        largest.pid(),
+        "Swap out",
+        ProcessState.READY,
+        ProcessState.SUSPENDED,
+        currentMem,
+        afterMem));
         return true;
     }
 
@@ -75,14 +75,14 @@ public class MediumTermScheduler {
         firstFit.enterReady(machine.getTime(), machine.getReady().size());
 
         double afterMem = utilization(machine);
-        // TODO: Add to machine.getInterventions() once we see Intervention.java
-
-        System.out.println("[Time " + machine.getTime() + " ms]");
-        System.out.println("Medium-Term Scheduler Intervention");
-        System.out.printf("Memory utilization: %.0f%%%n", currentMem);
-        System.out.println("Action: Swap in Process " + firstFit.pid());
-        System.out.println("Process " + firstFit.pid() + ": Suspended -> Ready");
-        System.out.printf("Memory utilization after intervention: %.0f%%%n%n", afterMem);
+        machine.getInterventions().add(new Intervention(
+        machine.getTime(),
+        firstFit.pid(),
+        "Swap in",
+        ProcessState.SUSPENDED,
+        ProcessState.READY,
+        currentMem,
+        afterMem));
         return true;
     }
 
