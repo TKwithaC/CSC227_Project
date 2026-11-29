@@ -1,8 +1,8 @@
-package csc227.ai.task3;
+package csc227.team.task3;
 
-import csc227.ai.task1.PCB;
-import csc227.ai.task1.ProcessState;
-import csc227.ai.task4.Machine;
+import csc227.team.task1.PCB;
+import csc227.team.task1.ProcessState;
+import csc227.team.task4.Machine;
 
 public class MediumTermScheduler {
     private static final double SWAP_OUT_THRESHOLD = 90.0;
