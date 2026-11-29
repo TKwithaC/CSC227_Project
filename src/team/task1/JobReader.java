@@ -3,6 +3,7 @@ package team.task1;
 import java.nio.file.Path;
 import java.util.List;
 
+/** Thread 1. Reads job.txt, creates the PCBs, puts them in the job queue, and ends. */
 public final class JobReader {
     private JobReader() {
     }
