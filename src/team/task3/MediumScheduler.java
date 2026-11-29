@@ -1,8 +1,7 @@
-package csc227.team.task3;
-
-import csc227.team.task1.PCB;
-import csc227.team.task1.ProcessState;
-import csc227.team.task4.Machine;
+package team.task3;
+import team.task1.PCB;
+import team.task1.ProcessState;
+import team.task4.Machine;
 
 public class MediumTermScheduler {
     private static final double SWAP_OUT_THRESHOLD = 90.0;
@@ -28,7 +27,6 @@ public class MediumTermScheduler {
         if (machine.getReady().isEmpty()) {
             return false;
         }
-        // Only swap out a single ready process if the CPU is currently busy, because then it wont fall into the infinite loop of switching out and in 
         for (PCB p : machine.getProcesses()) {
             if (p.state() == ProcessState.RUNNING) {
                 return true;
@@ -44,12 +42,11 @@ public class MediumTermScheduler {
         }
         machine.getReady().remove(largest);
         machine.setUsedMemory(machine.getUsedMemory() - largest.memory());
-        largest.setState(ProcessState.SUSPENDED);
+        largest.suspend();
         machine.getSuspendQueue().add(largest);
 
         double afterMem = utilization(machine);
-        // TODO: Add to machine.getInterventions() using your Intervention constructor:
-        // machine.getInterventions().add(new Intervention(...));
+        // TODO: Add to machine.getInterventions() once we see Intervention.java
 
         System.out.println("[Time " + machine.getTime() + " ms]");
         System.out.println("Medium-Term Scheduler Intervention");
@@ -75,12 +72,10 @@ public class MediumTermScheduler {
         machine.getSuspendQueue().remove(firstFit);
         machine.setUsedMemory(machine.getUsedMemory() + firstFit.memory());
         machine.getReady().add(firstFit);
-        firstFit.setState(ProcessState.READY);
         firstFit.enterReady(machine.getTime(), machine.getReady().size());
 
         double afterMem = utilization(machine);
-        // TODO: Add to machine.getInterventions() using your Intervention constructor:
-        // machine.getInterventions().add(new Intervention(...));
+        // TODO: Add to machine.getInterventions() once we see Intervention.java
 
         System.out.println("[Time " + machine.getTime() + " ms]");
         System.out.println("Medium-Term Scheduler Intervention");
