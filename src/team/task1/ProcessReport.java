@@ -2,29 +2,39 @@ package team.task1;
 
 import java.util.List;
 import java.util.Locale;
-import team.task4.ScheduleResult;
 
+/** Gantt chart, process table, average waiting time, and average turnaround time. */
 public final class ProcessReport {
     private ProcessReport() {
     }
 
-    public static String format(ScheduleResult result) {
+    public static String format(List<PCB> finished, List<Slice> slices) {
         StringBuilder out = new StringBuilder();
         out.append("Gantt chart\n");
-        out.append(gantt(result.slices()));
+        out.append(gantt(slices));
         out.append('\n');
         out.append("Process ID  Burst  Start  Termination  Waiting  Turnaround\n");
-        for (PCB pcb : result.finished()) {
+
+        double sumWaiting = 0.0;
+        double sumTurnaround = 0.0;
+        for (PCB pcb : finished) {
+            sumWaiting += pcb.waiting();
+            sumTurnaround += pcb.turnaround();
             out.append(String.format(Locale.US, "%-11d %-6d %-6d %-12d %-8d %d%n",
                     Integer.valueOf(pcb.pid()), Integer.valueOf(pcb.burst()),
                     Integer.valueOf(pcb.firstStart()), Integer.valueOf(pcb.completion()),
                     Integer.valueOf(pcb.waiting()), Integer.valueOf(pcb.turnaround())));
         }
+
+        int count = finished.size();
+        double avgWaiting = count > 0 ? sumWaiting / count : 0.0;
+        double avgTurnaround = count > 0 ? sumTurnaround / count : 0.0;
+
         out.append('\n');
         out.append(String.format(Locale.US, "Average waiting time    : %.2f ms%n",
-                Double.valueOf(result.averageWaiting())));
+                Double.valueOf(avgWaiting)));
         out.append(String.format(Locale.US, "Average turnaround time : %.2f ms%n",
-                Double.valueOf(result.averageTurnaround())));
+                Double.valueOf(avgTurnaround)));
         return out.toString();
     }
 
