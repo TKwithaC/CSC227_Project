@@ -9,6 +9,16 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Reads job.txt. Each job is one line:
+ *
+ * <pre>
+ * Process ID: burst time in ms: priority; memory required in MB
+ * 1:25:4;500
+ * </pre>
+ *
+ * Blank lines are ignored. Priority must be an integer from 1 to 30.
+ */
 public final class JobFile {
     private JobFile() {
     }
@@ -77,4 +87,3 @@ public final class JobFile {
         }
     }
 }
-
